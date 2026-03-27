@@ -405,6 +405,20 @@ Present your understanding to Tony before proceeding:
 - **Zustand for State:** Not Redux, not Context API sprawl
 - **`html-react-parser` over `dangerouslySetInnerHTML`**
 
+### Code Readability Rules (NON-NEGOTIABLE)
+
+- **No inline instantiation inside arrays or function calls.** Always assign to a named variable first, then reference the variable. Example:
+  ```python
+  # ❌ Bad — hard to read, hard to debug
+  tools=[AgentTool(agent=search_specialist), write_session_memory_tool]
+
+  # ✅ Good — named, readable, debuggable
+  search_specialist_tool = AgentTool(agent=search_specialist)
+  tools=[search_specialist_tool, write_session_memory_tool]
+  ```
+- **Add comments to non-obvious wiring.** If something exists because of a framework constraint, API limitation, or non-obvious design decision — say so in a comment. Tony reads the code; don't make him wonder why something is the way it is.
+- **One item per line in multi-item lists/arrays** when there are 3+ items.
+
 ### Project Structure Preferences
 
 ```
