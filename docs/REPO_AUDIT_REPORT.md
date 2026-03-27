@@ -1,7 +1,8 @@
 # REPO_AUDIT_REPORT.md
-## ADK Harness Starter v1 — Complete Repository Audit
 
-**Date:** 2026-03-02
+## ADK Agent Harness v1 — Clone of the Start Kit
+
+**Date:** 2026-03-27
 **Auditor:** Claude Code (Sonnet 4.6)
 **Branch audited:** `kit-handbook-v1`
 **Commit:** `9d119f1`
@@ -83,47 +84,47 @@ adk-harness-starter-v1/
 
 ### APP_BRIEFS
 
-| File | Version | Covers | Issues |
-|------|---------|--------|--------|
-| `MASTER_BRIEF_v1.2.md` | v1.2, Mar 3 2026 | 4-phase roadmap, model strategy (Gemini-only Phases 1-3, Claude in Phase 4), rules of engagement | References 4 agent brief docs that do NOT exist in repo |
-| `PHASE_1_OVERVIEW.md` | v1.0, Feb 27 2026 | Shared patterns for all Phase 1 agents, starter kit structure, GCS layout, build order | Describes `agents/` + `shared/` directory structure that contradicts the actual flat repo layout and STARTER_KIT_SPEC |
-| `PHASE_1_TESTING_STRATEGY.md` | v1.0, Feb 28 2026 | pytest + adk eval framework, per-agent test specs, Rico A vs B comparison protocol | References `shared/` module path that doesn't exist; references `scripts/compare_ricos.py` that doesn't exist |
-| `STARTER_KIT_SPEC.md` | v1.0, Feb 28 2026 | Repo cleanup from google-adk-n8n-hybrid-v2 bundle, stubs to create, target file structure | References 5 `docs/` files (overview.md, architecture.md, patterns.md, decisions.md, api-info.md) that are NOT in the repo; uses `utils/` (not `shared/`); target structure shows `product_agent/` folder (not `product_agent_rico_1/`) |
-| `PHASE_1A_AGENT_SET_1_RICO_CACHING.md` | v2.1, Feb 28 2026 | Rico A (baseline + token tracking) + Rico B (Vertex context caching) build spec, comparison script | References docs/patterns.md, docs/architecture.md, docs/decisions.md — none exist; calls shared modules `token_calculator.py` but elsewhere calls them `token_tracker.py` |
+| File                                   | Version           | Covers                                                                                             | Issues                                                                                                                                                                                                                                  |
+| -------------------------------------- | ----------------- | -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `MASTER_BRIEF_v1.2.md`                 | v1.2, Mar 3 2026  | 4-phase roadmap, model strategy (Gemini-only Phases 1-3, Claude in Phase 4), rules of engagement   | References 4 agent brief docs that do NOT exist in repo                                                                                                                                                                                 |
+| `PHASE_1_OVERVIEW.md`                  | v1.0, Feb 27 2026 | Shared patterns for all Phase 1 agents, starter kit structure, GCS layout, build order             | Describes `agents/` + `shared/` directory structure that contradicts the actual flat repo layout and STARTER_KIT_SPEC                                                                                                                   |
+| `PHASE_1_TESTING_STRATEGY.md`          | v1.0, Feb 28 2026 | pytest + adk eval framework, per-agent test specs, Rico A vs B comparison protocol                 | References `shared/` module path that doesn't exist; references `scripts/compare_ricos.py` that doesn't exist                                                                                                                           |
+| `STARTER_KIT_SPEC.md`                  | v1.0, Feb 28 2026 | Repo cleanup from google-adk-n8n-hybrid-v2 bundle, stubs to create, target file structure          | References 5 `docs/` files (overview.md, architecture.md, patterns.md, decisions.md, api-info.md) that are NOT in the repo; uses `utils/` (not `shared/`); target structure shows `product_agent/` folder (not `product_agent_rico_1/`) |
+| `PHASE_1A_AGENT_SET_1_RICO_CACHING.md` | v2.1, Feb 28 2026 | Rico A (baseline + token tracking) + Rico B (Vertex context caching) build spec, comparison script | References docs/patterns.md, docs/architecture.md, docs/decisions.md — none exist; calls shared modules `token_calculator.py` but elsewhere calls them `token_tracker.py`                                                               |
 
 ### PYTHON_ADK_PLAYBOOKS
 
-| File | What It Covers |
-|------|---------------|
+| File                         | What It Covers                                                                                           |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------- |
 | `adk-agents-fundamentals.md` | Agent anatomy, session amnesia fix, asyncio, event loop, module structure, `adk web` vs `adk api_server` |
-| `adk-advanced-patterns.md` | Sequential/Parallel agents, AgentTool, MCPToolset, output_key, GCS callable instructions, LiteLlm |
-| `cloud-run-deployment.md` | deploy.sh template, Dockerfile, Secret Manager, key flags (`--no-cpu-throttling`, `--min-instances=1`) |
-| `fastapi-adk-gateway.md` | FastAPI `/run_agent` wrapper, session 404 recovery, history endpoint, multi-agent config |
-| `mcp-server-typescript.md` | TypeScript MCP server with Streamable HTTP transport, Zod schemas, error-as-response pattern |
-| `multi-runtime-docker.md` | Supervisor + Nginx multi-process Docker container for ADK + TypeScript MCP in one container |
-| `rag-pipelines.md` | Google Managed RAG (File Search API) full lifecycle; DIY RAG (crawl4ai + LangChain + Chroma) |
-| `streamlit-patterns.md` | Auth gate, session bookmarks, chat UI, undo stack, live HTML preview, Mission Control admin panel |
-| `supabase-integration.md` | Supabase auth gate, per-user session bookmarks, RLS, connection pooling for Cloud Run |
-| `vertex-ai-integrations.md` | Gemini generation, Imagen, TTS chunking, STT, multimodal inputs, context caching, Files API |
+| `adk-advanced-patterns.md`   | Sequential/Parallel agents, AgentTool, MCPToolset, output_key, GCS callable instructions, LiteLlm        |
+| `cloud-run-deployment.md`    | deploy.sh template, Dockerfile, Secret Manager, key flags (`--no-cpu-throttling`, `--min-instances=1`)   |
+| `fastapi-adk-gateway.md`     | FastAPI `/run_agent` wrapper, session 404 recovery, history endpoint, multi-agent config                 |
+| `mcp-server-typescript.md`   | TypeScript MCP server with Streamable HTTP transport, Zod schemas, error-as-response pattern             |
+| `multi-runtime-docker.md`    | Supervisor + Nginx multi-process Docker container for ADK + TypeScript MCP in one container              |
+| `rag-pipelines.md`           | Google Managed RAG (File Search API) full lifecycle; DIY RAG (crawl4ai + LangChain + Chroma)             |
+| `streamlit-patterns.md`      | Auth gate, session bookmarks, chat UI, undo stack, live HTML preview, Mission Control admin panel        |
+| `supabase-integration.md`    | Supabase auth gate, per-user session bookmarks, RLS, connection pooling for Cloud Run                    |
+| `vertex-ai-integrations.md`  | Gemini generation, Imagen, TTS chunking, STT, multimodal inputs, context caching, Files API              |
 
 ### Missing Documentation (Referenced But Not Present)
 
 The following files are cited in the APP_BRIEFS as required reading or dependencies. They do not exist:
 
-| Missing File | Where Referenced | Impact |
-|--------------|-----------------|--------|
-| `docs/overview.md` | STARTER_KIT_SPEC.md ("Documentation" keep list) | Agent briefs expect it |
-| `docs/architecture.md` | STARTER_KIT_SPEC.md, PHASE_1A brief | Phase 1A brief says "see architecture.md" for GCS bucket layout |
-| `docs/patterns.md` | STARTER_KIT_SPEC.md, PHASE_1A brief | Phase 1A brief says "see patterns.md Pattern 1, Pattern 2" |
-| `docs/decisions.md` | STARTER_KIT_SPEC.md, PHASE_1A brief | Phase 1A brief says "see decisions.md Decision 6, Decision 7" |
-| `docs/api-info.md` | STARTER_KIT_SPEC.md | API reference — undefined impact |
-| `PHASE_1A_AGENT_3_SKILLS.md` | MASTER_BRIEF doc hierarchy | Skills agent + session memory cannot be built without this |
-| `PHASE_1B_AGENT_2_JARVIS_RAG.md` | MASTER_BRIEF doc hierarchy | RAG agent cannot be built without this |
-| `PHASE_1B_AGENT_4_LIVE_CONTEXT.md` | MASTER_BRIEF doc hierarchy | Live context agent cannot be built without this |
-| `PHASE_1B_AGENT_5_MCP_TOOLS.md` | MASTER_BRIEF doc hierarchy | MCP tools agent cannot be built without this |
-| `CHANGELOG.md` | CLAUDE.md (Changelog Protocol) | Every Claude Code session that touches docs should update it — protocol is broken |
-| `STARTER_KIT_DISCOVERY.md` | PHASE_1_OVERVIEW Step 0 | "Do NOT build anything until the existing agents are documented" — not created yet |
-| `DISCOVERY_NOTES.md` | PHASE_1A_AGENT_SET_1_RICO_CACHING.md | Required before building Rico B ("Document findings in DISCOVERY_NOTES.md before building") |
+| Missing File                       | Where Referenced                                | Impact                                                                                      |
+| ---------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `docs/overview.md`                 | STARTER_KIT_SPEC.md ("Documentation" keep list) | Agent briefs expect it                                                                      |
+| `docs/architecture.md`             | STARTER_KIT_SPEC.md, PHASE_1A brief             | Phase 1A brief says "see architecture.md" for GCS bucket layout                             |
+| `docs/patterns.md`                 | STARTER_KIT_SPEC.md, PHASE_1A brief             | Phase 1A brief says "see patterns.md Pattern 1, Pattern 2"                                  |
+| `docs/decisions.md`                | STARTER_KIT_SPEC.md, PHASE_1A brief             | Phase 1A brief says "see decisions.md Decision 6, Decision 7"                               |
+| `docs/api-info.md`                 | STARTER_KIT_SPEC.md                             | API reference — undefined impact                                                            |
+| `PHASE_1A_AGENT_3_SKILLS.md`       | MASTER_BRIEF doc hierarchy                      | Skills agent + session memory cannot be built without this                                  |
+| `PHASE_1B_AGENT_2_JARVIS_RAG.md`   | MASTER_BRIEF doc hierarchy                      | RAG agent cannot be built without this                                                      |
+| `PHASE_1B_AGENT_4_LIVE_CONTEXT.md` | MASTER_BRIEF doc hierarchy                      | Live context agent cannot be built without this                                             |
+| `PHASE_1B_AGENT_5_MCP_TOOLS.md`    | MASTER_BRIEF doc hierarchy                      | MCP tools agent cannot be built without this                                                |
+| `CHANGELOG.md`                     | CLAUDE.md (Changelog Protocol)                  | Every Claude Code session that touches docs should update it — protocol is broken           |
+| `STARTER_KIT_DISCOVERY.md`         | PHASE_1_OVERVIEW Step 0                         | "Do NOT build anything until the existing agents are documented" — not created yet          |
+| `DISCOVERY_NOTES.md`               | PHASE_1A_AGENT_SET_1_RICO_CACHING.md            | Required before building Rico B ("Document findings in DISCOVERY_NOTES.md before building") |
 
 ### Doc Conflicts
 
@@ -138,6 +139,7 @@ Three documents define contradictory GCS path structures:
 The naming convention schema (the most recently written doc, March 3 2026) conflicts with all the existing code and two earlier planning docs. Any new code written to the convention spec will point to GCS paths that don't contain the actual data.
 
 **Conflict 2 — `shared/` vs `utils/` (Critical)**
+
 - `PHASE_1_OVERVIEW.md` calls the shared module directory `shared/` with files: `token_tracker.py`, `run_receipt.py`, `session_writer.py`, `gcs_utils.py`
 - `STARTER_KIT_SPEC.md` uses `utils/` with files: `token_calculator.py`, `run_receipt.py`, `session_writer.py`, `session_reader.py`, `gcs_utils.py`, `context_utils.py`
 - Actual repo: `utils/` directory with `gcs_utils.py` and `context_utils.py` (working) + 4 stubs
@@ -145,10 +147,12 @@ The naming convention schema (the most recently written doc, March 3 2026) confl
 The module named `token_tracker.py` in PHASE_1_OVERVIEW is the same thing as `token_calculator.py` in STARTER_KIT_SPEC and PHASE_1A brief — different names for the same concept.
 
 **Conflict 3 — Repo Name**
+
 - `MASTER_BRIEF_v1.2.md`: `Repo: adk-harness-modules-workshop-v1`
 - `README.md` and actual repo: `adk-harness-starter-v1`
 
 **Conflict 4 — Repo Directory Layout**
+
 - `PHASE_1_OVERVIEW.md`: Expects `agents/product_agent_rico/`, `agents/ghl_agent_rico/`, `agents/jarvis_agent/`, `agents/math_agent/` under an `agents/` top-level directory, plus `shared/`
 - `STARTER_KIT_SPEC.md` and actual repo: Agents at root level (`product_agent_rico_1/`, `jarvis_agent/`, `ghl_mcp_agent/`), no `agents/` directory
 
@@ -161,54 +165,54 @@ MASTER_BRIEF says `shared/token_tracker.py`. STARTER_KIT_SPEC stub and PHASE_1A 
 
 ### Agent 1: `product_agent_rico_1` (Rico — Product Specialist)
 
-| Property | Value |
-|----------|-------|
-| **Folder** | `product_agent_rico_1/` |
-| **Agent name (code)** | `"product_agent"` — MISMATCH with folder name |
-| **Description** | "Product Specialist agent" |
-| **Model** | `gemini-2.5-flash` |
-| **Tools** | `FunctionTool(func=fetch_context)` — fetches any file from `ADK_Agent_Bundle_1/context_store/` |
-| **Instruction source** | Callable: `fetch_instructions("product_agent")` → GCS: `ADK_Agent_Bundle_1/product_agent/product_agent_instructions.txt` (~31k tokens per PHASE_1A brief) |
-| **System prompt** | GCS hot-reload via callable (correct pattern) |
-| **Session management** | None defined in agent — relies on ADK web runner |
-| **Runner** | Not defined in agent file — ADK discovery handles it |
-| **Env vars** | Not set in file — relies on shell/env |
-| **Status** | **Working** — tested per commit "2mar2026 - first commit tested" |
-| **Notes** | Folder `product_agent_rico_1` doesn't match `name="product_agent"` in code. PHASE_1A brief refers to it as `product_agent/`. The discrepancy will cause confusion in build steps. |
+| Property               | Value                                                                                                                                                                             |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Folder**             | `product_agent_rico_1/`                                                                                                                                                           |
+| **Agent name (code)**  | `"product_agent"` — MISMATCH with folder name                                                                                                                                     |
+| **Description**        | "Product Specialist agent"                                                                                                                                                        |
+| **Model**              | `gemini-2.5-flash`                                                                                                                                                                |
+| **Tools**              | `FunctionTool(func=fetch_context)` — fetches any file from `ADK_Agent_Bundle_1/context_store/`                                                                                    |
+| **Instruction source** | Callable: `fetch_instructions("product_agent")` → GCS: `ADK_Agent_Bundle_1/product_agent/product_agent_instructions.txt` (~31k tokens per PHASE_1A brief)                         |
+| **System prompt**      | GCS hot-reload via callable (correct pattern)                                                                                                                                     |
+| **Session management** | None defined in agent — relies on ADK web runner                                                                                                                                  |
+| **Runner**             | Not defined in agent file — ADK discovery handles it                                                                                                                              |
+| **Env vars**           | Not set in file — relies on shell/env                                                                                                                                             |
+| **Status**             | **Working** — tested per commit "2mar2026 - first commit tested"                                                                                                                  |
+| **Notes**              | Folder `product_agent_rico_1` doesn't match `name="product_agent"` in code. PHASE_1A brief refers to it as `product_agent/`. The discrepancy will cause confusion in build steps. |
 
 ### Agent 2: `jarvis_agent` (Jarvis — Google Search)
 
-| Property | Value |
-|----------|-------|
-| **Folder** | `jarvis_agent/` |
-| **Agent name (code)** | `"jarvis_agent"` — matches folder |
-| **Description** | "Jarvis agent" |
-| **Model** | `gemini-2.5-flash` |
-| **Tools** | `google_search` (built-in Grounding tool) |
-| **Instruction source** | Callable: `fetch_instructions("jarvis_agent")` → GCS |
-| **System prompt** | GCS hot-reload via callable (correct pattern) |
-| **Session management** | None defined in agent |
-| **Runner** | Not defined in agent file |
-| **Env vars** | Not set in file — relies on shell/env |
-| **Status** | **Working** — tested per commit |
-| **Bugs** | `from google import genai` imported but never used |
-| **Landmine** | Uses `google_search` (Grounding tool). Per playbooks: cannot mix Grounding tools with `FunctionTool` in same agent. When Phase 1A adds token tracking callback, if it requires adding a `FunctionTool`, the agent will break with `400 INVALID_ARGUMENT`. Must use `AgentTool` wrapper pattern. |
+| Property               | Value                                                                                                                                                                                                                                                                                           |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Folder**             | `jarvis_agent/`                                                                                                                                                                                                                                                                                 |
+| **Agent name (code)**  | `"jarvis_agent"` — matches folder                                                                                                                                                                                                                                                               |
+| **Description**        | "Jarvis agent"                                                                                                                                                                                                                                                                                  |
+| **Model**              | `gemini-2.5-flash`                                                                                                                                                                                                                                                                              |
+| **Tools**              | `google_search` (built-in Grounding tool)                                                                                                                                                                                                                                                       |
+| **Instruction source** | Callable: `fetch_instructions("jarvis_agent")` → GCS                                                                                                                                                                                                                                            |
+| **System prompt**      | GCS hot-reload via callable (correct pattern)                                                                                                                                                                                                                                                   |
+| **Session management** | None defined in agent                                                                                                                                                                                                                                                                           |
+| **Runner**             | Not defined in agent file                                                                                                                                                                                                                                                                       |
+| **Env vars**           | Not set in file — relies on shell/env                                                                                                                                                                                                                                                           |
+| **Status**             | **Working** — tested per commit                                                                                                                                                                                                                                                                 |
+| **Bugs**               | `from google import genai` imported but never used                                                                                                                                                                                                                                              |
+| **Landmine**           | Uses `google_search` (Grounding tool). Per playbooks: cannot mix Grounding tools with `FunctionTool` in same agent. When Phase 1A adds token tracking callback, if it requires adding a `FunctionTool`, the agent will break with `400 INVALID_ARGUMENT`. Must use `AgentTool` wrapper pattern. |
 
 ### Agent 3: `ghl_mcp_agent` (GHL CRM — MCP Reference)
 
-| Property | Value |
-|----------|-------|
-| **Folder** | `ghl_mcp_agent/` |
-| **Agent name (code)** | `"ghl_mcp_agent"` — matches folder |
-| **Description** | "Rico - Your friendly GHL-connected assistant powered by Vertex" |
-| **Model** | `gemini-2.5-flash` |
-| **Tools** | `MCPToolset(StreamableHTTPConnectionParams(url="https://services.leadconnectorhq.com/mcp/"))` |
-| **Instruction source** | Hardcoded string in Python function `get_rico_instructions()` — NOT from GCS (inconsistent with other agents) |
-| **Session management** | None defined in agent |
-| **Runner** | Not defined in agent file |
-| **Credentials** | `GHL_API_TOKEN`, `GHL_LOCATION_ID` from env vars |
-| **Status** | **Reference only** — per STARTER_KIT_SPEC: "CODE REFERENCE ONLY — not active in Phase 1." Will not function without valid GHL credentials |
-| **Bugs** | File header comment reads `# /calc_agent/agent.py` — stale copy-paste from source bundle. Tool filter commented out. Missing "Execute tools ONE AT A TIME" sequential execution instruction — this is documented as causing MCP session corruption in production (see `adk-advanced-patterns.md` Pattern 9 and `mcp-server-typescript.md`) |
+| Property               | Value                                                                                                                                                                                                                                                                                                                                      |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Folder**             | `ghl_mcp_agent/`                                                                                                                                                                                                                                                                                                                           |
+| **Agent name (code)**  | `"ghl_mcp_agent"` — matches folder                                                                                                                                                                                                                                                                                                         |
+| **Description**        | "Rico - Your friendly GHL-connected assistant powered by Vertex"                                                                                                                                                                                                                                                                           |
+| **Model**              | `gemini-2.5-flash`                                                                                                                                                                                                                                                                                                                         |
+| **Tools**              | `MCPToolset(StreamableHTTPConnectionParams(url="https://services.leadconnectorhq.com/mcp/"))`                                                                                                                                                                                                                                              |
+| **Instruction source** | Hardcoded string in Python function `get_rico_instructions()` — NOT from GCS (inconsistent with other agents)                                                                                                                                                                                                                              |
+| **Session management** | None defined in agent                                                                                                                                                                                                                                                                                                                      |
+| **Runner**             | Not defined in agent file                                                                                                                                                                                                                                                                                                                  |
+| **Credentials**        | `GHL_API_TOKEN`, `GHL_LOCATION_ID` from env vars                                                                                                                                                                                                                                                                                           |
+| **Status**             | **Reference only** — per STARTER_KIT_SPEC: "CODE REFERENCE ONLY — not active in Phase 1." Will not function without valid GHL credentials                                                                                                                                                                                                  |
+| **Bugs**               | File header comment reads `# /calc_agent/agent.py` — stale copy-paste from source bundle. Tool filter commented out. Missing "Execute tools ONE AT A TIME" sequential execution instruction — this is documented as causing MCP session corruption in production (see `adk-advanced-patterns.md` Pattern 9 and `mcp-server-typescript.md`) |
 
 ---
 
@@ -216,23 +220,24 @@ MASTER_BRIEF says `shared/token_tracker.py`. STARTER_KIT_SPEC stub and PHASE_1A 
 
 Per `docs/NAMING_CONVENTIONS.md` v1.0 (March 3 2026).
 
-| Location | Current Name | Rule Violated | Suggested Fix |
-|----------|-------------|---------------|---------------|
-| Agent folder | `product_agent_rico_1/` | Agent folders: `snake_case`, should match `name` field | Rename to `product_agent/` OR update `name` field to match folder — must be decided |
-| Agent name field | `name="product_agent"` in `product_agent_rico_1/agent.py` | Agent instance names should match folder name + `_agent` suffix OR folder should match name | Align folder and name field — currently `product_agent_rico_1` ≠ `product_agent` |
-| `ghl_mcp_agent/agent.py` line 1 | `# /calc_agent/agent.py` | File comment is wrong (leftover from source bundle) | Change to `# ghl_mcp_agent/agent.py` |
-| `.env_example` value | `GOOGLE_GENAI_USE_VERTEXAI=FALSE` | Env vars: `SCREAMING_SNAKE_CASE` value is wrong — should be `1` or `TRUE` | Change to `GOOGLE_GENAI_USE_VERTEXAI=1` |
-| Current git branch | `kit-handbook-v1` | Branches: `feat/`, `fix/`, `chore/`, `docs/` prefix required | `chore/starter-kit-setup` or `docs/kit-handbook` |
-| `cyberize-vertex-api.json` | kebab-case filename | Files: `snake_case` convention | `cyberize_vertex_api.json` — though this is a credential file and renaming may affect other tooling |
-| `jarvis_agent/agent.py` | `from google import genai` (unused import) | Code quality — dead import | Remove unused import |
-| GCS path in `gcs_utils.py` | `ADK_Agent_Bundle_1/{agent_name}/{agent_name}_instructions.txt` | NAMING_CONVENTIONS: `agents/{agent_name}/context/{file}` | Either update conventions to match code OR migrate GCS paths — must be decided |
-| GCS path in `context_utils.py` | `ADK_Agent_Bundle_1/context_store/{file}` | NAMING_CONVENTIONS: `agents/{agent_name}/context/{file}` | Same as above |
-| Stub module name | `utils/token_calculator.py` (stub exists) | MASTER_BRIEF/PHASE_1_OVERVIEW call it `token_tracker.py`; STARTER_KIT_SPEC/PHASE_1A call it `token_calculator.py` | Decide on one name. Recommendation: `token_calculator.py` per NAMING_CONVENTIONS (most recently written doc) |
-| Module location | `utils/` directory | PHASE_1_OVERVIEW expects `shared/` directory | Decide: `utils/` or `shared/` before Phase 1A |
-| `ghl_mcp_agent/.env` | Agent-local .env file | No convention violation, but not covered by root `.gitignore`. Verify it's not tracked | Confirm file is gitignored or add to `.gitignore` |
-| `docs/PYTHON_ADK_PLAYBOOKS/*.md` | lowercase kebab-case filenames (e.g., `adk-agents-fundamentals.md`) | NAMING_CONVENTIONS: docs should be `SCREAMING_SNAKE_CASE.md` | Per convention should be `ADK_AGENTS_FUNDAMENTALS.md` — though this convention may only apply to APP_BRIEFS, which are written in SCREAMING_SNAKE. Clarify scope with Tony |
+| Location                         | Current Name                                                        | Rule Violated                                                                                                     | Suggested Fix                                                                                                                                                              |
+| -------------------------------- | ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Agent folder                     | `product_agent_rico_1/`                                             | Agent folders: `snake_case`, should match `name` field                                                            | Rename to `product_agent/` OR update `name` field to match folder — must be decided                                                                                        |
+| Agent name field                 | `name="product_agent"` in `product_agent_rico_1/agent.py`           | Agent instance names should match folder name + `_agent` suffix OR folder should match name                       | Align folder and name field — currently `product_agent_rico_1` ≠ `product_agent`                                                                                           |
+| `ghl_mcp_agent/agent.py` line 1  | `# /calc_agent/agent.py`                                            | File comment is wrong (leftover from source bundle)                                                               | Change to `# ghl_mcp_agent/agent.py`                                                                                                                                       |
+| `.env_example` value             | `GOOGLE_GENAI_USE_VERTEXAI=FALSE`                                   | Env vars: `SCREAMING_SNAKE_CASE` value is wrong — should be `1` or `TRUE`                                         | Change to `GOOGLE_GENAI_USE_VERTEXAI=1`                                                                                                                                    |
+| Current git branch               | `kit-handbook-v1`                                                   | Branches: `feat/`, `fix/`, `chore/`, `docs/` prefix required                                                      | `chore/starter-kit-setup` or `docs/kit-handbook`                                                                                                                           |
+| `cyberize-vertex-api.json`       | kebab-case filename                                                 | Files: `snake_case` convention                                                                                    | `cyberize_vertex_api.json` — though this is a credential file and renaming may affect other tooling                                                                        |
+| `jarvis_agent/agent.py`          | `from google import genai` (unused import)                          | Code quality — dead import                                                                                        | Remove unused import                                                                                                                                                       |
+| GCS path in `gcs_utils.py`       | `ADK_Agent_Bundle_1/{agent_name}/{agent_name}_instructions.txt`     | NAMING_CONVENTIONS: `agents/{agent_name}/context/{file}`                                                          | Either update conventions to match code OR migrate GCS paths — must be decided                                                                                             |
+| GCS path in `context_utils.py`   | `ADK_Agent_Bundle_1/context_store/{file}`                           | NAMING_CONVENTIONS: `agents/{agent_name}/context/{file}`                                                          | Same as above                                                                                                                                                              |
+| Stub module name                 | `utils/token_calculator.py` (stub exists)                           | MASTER_BRIEF/PHASE_1_OVERVIEW call it `token_tracker.py`; STARTER_KIT_SPEC/PHASE_1A call it `token_calculator.py` | Decide on one name. Recommendation: `token_calculator.py` per NAMING_CONVENTIONS (most recently written doc)                                                               |
+| Module location                  | `utils/` directory                                                  | PHASE_1_OVERVIEW expects `shared/` directory                                                                      | Decide: `utils/` or `shared/` before Phase 1A                                                                                                                              |
+| `ghl_mcp_agent/.env`             | Agent-local .env file                                               | No convention violation, but not covered by root `.gitignore`. Verify it's not tracked                            | Confirm file is gitignored or add to `.gitignore`                                                                                                                          |
+| `docs/PYTHON_ADK_PLAYBOOKS/*.md` | lowercase kebab-case filenames (e.g., `adk-agents-fundamentals.md`) | NAMING_CONVENTIONS: docs should be `SCREAMING_SNAKE_CASE.md`                                                      | Per convention should be `ADK_AGENTS_FUNDAMENTALS.md` — though this convention may only apply to APP_BRIEFS, which are written in SCREAMING_SNAKE. Clarify scope with Tony |
 
 **Compliant items (no violation):**
+
 - All `__init__.py` files: correct pattern `from .agent import root_agent`
 - All function names in `utils/`: `snake_case` ✓
 - All constants in `utils/`: `SCREAMING_SNAKE_CASE` ✓
@@ -243,51 +248,51 @@ Per `docs/NAMING_CONVENTIONS.md` v1.0 (March 3 2026).
 
 ## 5. Playbook vs Reality Gap Analysis
 
-| Expected (per docs) | Status | Notes |
-|--------------------|--------|-------|
-| `utils/token_calculator.py` implemented | **STUB** | Exists with function signatures and `# TODO` comments only. Returns zeroes. Required before Phase 1A can measure anything. |
-| `utils/run_receipt.py` implemented | **STUB** | Exists with function signature and `pass`. Required before Phase 1A can log telemetry. |
-| `utils/session_writer.py` implemented | **STUB** | Exists with function signature and `pass`. Required for Agent 3 (Skills Agent). |
-| `utils/session_reader.py` implemented | **STUB** | Exists with function signature and returns `""`. Required for Agent 3. |
-| `docs/overview.md`, `docs/architecture.md`, `docs/patterns.md`, `docs/decisions.md`, `docs/api-info.md` | **NOT FOUND** | Listed in STARTER_KIT_SPEC as "keep" from original bundle. Either never existed in this repo or were not migrated. PHASE_1A brief directly references `docs/patterns.md` Pattern 1, 2, 3 and `docs/decisions.md` Decision 6, 7. Claude will fail to find them during Phase 1A build. |
-| `CHANGELOG.md` | **NOT FOUND** | Required by CLAUDE.md Changelog Protocol. Every documentation change should log an entry. Protocol is silently broken. |
-| `STARTER_KIT_DISCOVERY.md` | **NOT FOUND** | PHASE_1_OVERVIEW mandates Step 0: "Do NOT build anything until the existing agents are documented." This discovery doc was never created. Building Phase 1A without it skips a required prerequisite. |
-| `DISCOVERY_NOTES.md` | **NOT FOUND** | PHASE_1A brief says "Document findings in DISCOVERY_NOTES.md before building Rico B." Required before the caching implementation. |
-| `tests/` directory | **NOT FOUND** | Zero test files exist anywhere in the repo. The entire PHASE_1_TESTING_STRATEGY.md is unimplemented. |
-| `pytest.ini` or `pyproject.toml` | **NOT FOUND** | Required to define pytest markers (`unit`, `integration`, `slow`). Tests cannot be run with proper filtering without it. |
-| `tests/fixtures/` directory | **NOT FOUND** | PHASE_1_TESTING_STRATEGY requires fixture files: `sample_product_list.txt`, `sample_receipt.json`, etc. |
-| `rico_b/` agent folder | **NOT FOUND** | Phase 1A deliverable. The cached version of Rico. Not yet built. |
-| `compare_ricos.py` | **NOT FOUND** | Phase 1A comparison script. Required to produce `comparison_results.md`. |
-| `comparison_results.md` | **NOT FOUND** | Phase 1A output document. Not yet generated. |
-| `agents/` top-level directory | **NOT FOUND** | PHASE_1_OVERVIEW expects agents under `agents/`. Contradicted by STARTER_KIT_SPEC (flat layout). Not present. |
-| `shared/` directory | **NOT FOUND** | PHASE_1_OVERVIEW expects shared modules in `shared/`. STARTER_KIT_SPEC uses `utils/`. Not present. |
-| Math Agent (`math_agent/`) | **NOT FOUND** | PHASE_1_OVERVIEW lists "Math Agent" as an existing agent in the starter kit ("performs calculations using a custom tool"). Not present in this repo. Either was never migrated or was deleted without documentation. |
-| `Runner` + `InMemorySessionService` in agents | **NOT PRESENT** | The playbooks require module-level `Runner` and `InMemorySessionService`. None of the 3 agents define them. They work under `adk web` because ADK handles the runner. But Phase 1A's `after_model_callback` for token tracking requires direct runner access — this will need to be added. |
-| Env var setup before ADK imports | **MISSING** | PHASE_1_OVERVIEW Pattern 1 and `adk-agents-fundamentals.md` require `os.environ.setdefault(...)` at the top of every agent file before `from google.adk` imports. None of the 3 agents do this. They rely on env vars being pre-set in the shell. Works in practice but is fragile. |
-| GCS `sessions/` subfolder per agent | **UNVERIFIED** | STARTER_KIT_SPEC describes creating session subfolders in GCS. Cannot verify GCS contents from this audit. |
-| GCS `run_receipts/` folder | **UNVERIFIED** | Same as above — cannot verify GCS bucket contents. |
-| `PHASE_1A_AGENT_3_SKILLS.md` | **NOT FOUND** | Skills Agent build spec. 4 of the 9 documents in MASTER_BRIEF's doc hierarchy are missing. |
-| `PHASE_1B_AGENT_2_JARVIS_RAG.md` | **NOT FOUND** | RAG Agent build spec. Cannot build Agent 2 without it. |
-| `PHASE_1B_AGENT_4_LIVE_CONTEXT.md` | **NOT FOUND** | Live Context Agent build spec. Cannot build Agent 4 without it. |
-| `PHASE_1B_AGENT_5_MCP_TOOLS.md` | **NOT FOUND** | MCP Tools Agent build spec. Cannot build Agent 5 without it. |
-| `ghl_mcp_agent` instruction from GCS | **VIOLATED** | PHASE_1_OVERVIEW and playbooks specify GCS callable instructions for hot-reload. `ghl_mcp_agent` has hardcoded string instructions in Python. Not a blocking issue (it's reference-only) but inconsistent. |
-| Sequential MCP execution instruction | **MISSING** | `adk-advanced-patterns.md` Pattern 9 and `mcp-server-typescript.md` gotcha #3 both warn that MCP agents MUST include "Execute tools ONE AT A TIME" in the system prompt to prevent session poisoning. `ghl_mcp_agent` does not include this. |
+| Expected (per docs)                                                                                     | Status          | Notes                                                                                                                                                                                                                                                                                      |
+| ------------------------------------------------------------------------------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `utils/token_calculator.py` implemented                                                                 | **STUB**        | Exists with function signatures and `# TODO` comments only. Returns zeroes. Required before Phase 1A can measure anything.                                                                                                                                                                 |
+| `utils/run_receipt.py` implemented                                                                      | **STUB**        | Exists with function signature and `pass`. Required before Phase 1A can log telemetry.                                                                                                                                                                                                     |
+| `utils/session_writer.py` implemented                                                                   | **STUB**        | Exists with function signature and `pass`. Required for Agent 3 (Skills Agent).                                                                                                                                                                                                            |
+| `utils/session_reader.py` implemented                                                                   | **STUB**        | Exists with function signature and returns `""`. Required for Agent 3.                                                                                                                                                                                                                     |
+| `docs/overview.md`, `docs/architecture.md`, `docs/patterns.md`, `docs/decisions.md`, `docs/api-info.md` | **NOT FOUND**   | Listed in STARTER_KIT_SPEC as "keep" from original bundle. Either never existed in this repo or were not migrated. PHASE_1A brief directly references `docs/patterns.md` Pattern 1, 2, 3 and `docs/decisions.md` Decision 6, 7. Claude will fail to find them during Phase 1A build.       |
+| `CHANGELOG.md`                                                                                          | **NOT FOUND**   | Required by CLAUDE.md Changelog Protocol. Every documentation change should log an entry. Protocol is silently broken.                                                                                                                                                                     |
+| `STARTER_KIT_DISCOVERY.md`                                                                              | **NOT FOUND**   | PHASE_1_OVERVIEW mandates Step 0: "Do NOT build anything until the existing agents are documented." This discovery doc was never created. Building Phase 1A without it skips a required prerequisite.                                                                                      |
+| `DISCOVERY_NOTES.md`                                                                                    | **NOT FOUND**   | PHASE_1A brief says "Document findings in DISCOVERY_NOTES.md before building Rico B." Required before the caching implementation.                                                                                                                                                          |
+| `tests/` directory                                                                                      | **NOT FOUND**   | Zero test files exist anywhere in the repo. The entire PHASE_1_TESTING_STRATEGY.md is unimplemented.                                                                                                                                                                                       |
+| `pytest.ini` or `pyproject.toml`                                                                        | **NOT FOUND**   | Required to define pytest markers (`unit`, `integration`, `slow`). Tests cannot be run with proper filtering without it.                                                                                                                                                                   |
+| `tests/fixtures/` directory                                                                             | **NOT FOUND**   | PHASE_1_TESTING_STRATEGY requires fixture files: `sample_product_list.txt`, `sample_receipt.json`, etc.                                                                                                                                                                                    |
+| `rico_b/` agent folder                                                                                  | **NOT FOUND**   | Phase 1A deliverable. The cached version of Rico. Not yet built.                                                                                                                                                                                                                           |
+| `compare_ricos.py`                                                                                      | **NOT FOUND**   | Phase 1A comparison script. Required to produce `comparison_results.md`.                                                                                                                                                                                                                   |
+| `comparison_results.md`                                                                                 | **NOT FOUND**   | Phase 1A output document. Not yet generated.                                                                                                                                                                                                                                               |
+| `agents/` top-level directory                                                                           | **NOT FOUND**   | PHASE_1_OVERVIEW expects agents under `agents/`. Contradicted by STARTER_KIT_SPEC (flat layout). Not present.                                                                                                                                                                              |
+| `shared/` directory                                                                                     | **NOT FOUND**   | PHASE_1_OVERVIEW expects shared modules in `shared/`. STARTER_KIT_SPEC uses `utils/`. Not present.                                                                                                                                                                                         |
+| Math Agent (`math_agent/`)                                                                              | **NOT FOUND**   | PHASE_1_OVERVIEW lists "Math Agent" as an existing agent in the starter kit ("performs calculations using a custom tool"). Not present in this repo. Either was never migrated or was deleted without documentation.                                                                       |
+| `Runner` + `InMemorySessionService` in agents                                                           | **NOT PRESENT** | The playbooks require module-level `Runner` and `InMemorySessionService`. None of the 3 agents define them. They work under `adk web` because ADK handles the runner. But Phase 1A's `after_model_callback` for token tracking requires direct runner access — this will need to be added. |
+| Env var setup before ADK imports                                                                        | **MISSING**     | PHASE_1_OVERVIEW Pattern 1 and `adk-agents-fundamentals.md` require `os.environ.setdefault(...)` at the top of every agent file before `from google.adk` imports. None of the 3 agents do this. They rely on env vars being pre-set in the shell. Works in practice but is fragile.        |
+| GCS `sessions/` subfolder per agent                                                                     | **UNVERIFIED**  | STARTER_KIT_SPEC describes creating session subfolders in GCS. Cannot verify GCS contents from this audit.                                                                                                                                                                                 |
+| GCS `run_receipts/` folder                                                                              | **UNVERIFIED**  | Same as above — cannot verify GCS bucket contents.                                                                                                                                                                                                                                         |
+| `PHASE_1A_AGENT_3_SKILLS.md`                                                                            | **NOT FOUND**   | Skills Agent build spec. 4 of the 9 documents in MASTER_BRIEF's doc hierarchy are missing.                                                                                                                                                                                                 |
+| `PHASE_1B_AGENT_2_JARVIS_RAG.md`                                                                        | **NOT FOUND**   | RAG Agent build spec. Cannot build Agent 2 without it.                                                                                                                                                                                                                                     |
+| `PHASE_1B_AGENT_4_LIVE_CONTEXT.md`                                                                      | **NOT FOUND**   | Live Context Agent build spec. Cannot build Agent 4 without it.                                                                                                                                                                                                                            |
+| `PHASE_1B_AGENT_5_MCP_TOOLS.md`                                                                         | **NOT FOUND**   | MCP Tools Agent build spec. Cannot build Agent 5 without it.                                                                                                                                                                                                                               |
+| `ghl_mcp_agent` instruction from GCS                                                                    | **VIOLATED**    | PHASE_1_OVERVIEW and playbooks specify GCS callable instructions for hot-reload. `ghl_mcp_agent` has hardcoded string instructions in Python. Not a blocking issue (it's reference-only) but inconsistent.                                                                                 |
+| Sequential MCP execution instruction                                                                    | **MISSING**     | `adk-advanced-patterns.md` Pattern 9 and `mcp-server-typescript.md` gotcha #3 both warn that MCP agents MUST include "Execute tools ONE AT A TIME" in the system prompt to prevent session poisoning. `ghl_mcp_agent` does not include this.                                               |
 
 ---
 
 ## 6. Deployment & Infrastructure Files
 
-| File | Current State | Issues |
-|------|--------------|--------|
-| `Dockerfile` | python:3.11-slim, shell-form CMD, `adk api_server --port=${PORT} --session_service_uri=${DB_URI}` | **Python version mismatch:** Dockerfile uses 3.11, `.python-version` specifies 3.12.3. `cloud-run-deployment.md` playbook recommends `python:3.12-slim`. |
-| `deploy.sh` | Source-based deploy (`--source .`). Sets env vars + 3 secrets. | **Unfilled placeholder:** `GCS_BUCKET_NAME="your-agent-instructions-bucket-name"` — this env var is passed but has a placeholder value. **Missing Cloud Run flags** recommended by playbook: no `--no-cpu-throttling`, no `--cpu-boost`, no `--min-instances 1`, no `--memory`, no `--cpu`. Without `--no-cpu-throttling`, ADK streaming will timeout mid-stream. Without `--min-instances 1`, cold starts will cause session management race conditions. **Note:** Uses `--source .` but the repo has a `Dockerfile` — two deployment paths with no documentation explaining which to use when. |
-| `store_secrets.sh` | Reads `.env`, pushes to Secret Manager. Handles create vs update correctly. | Well-implemented. Minor: hardcodes `PROJECT_ID` — should read from env. |
-| `grant_permissions.sh` | Grants `roles/aiplatform.user` and `roles/storage.objectViewer` | **Missing `roles/secretmanager.secretAccessor`**: The `deploy.sh` uses `--set-secrets`. Cloud Run will crash at startup if the service account cannot read secrets. This script as written will produce a service that cannot access Secret Manager at runtime. |
-| `start_server.sh` | Loads `.env`, starts `adk api_server` with Supabase session URI | Good for multi-instance local testing. Minor: will fail clearly if `.env` missing. |
-| `.gcloudignore` | Excludes `.venv`, `__pycache__`, `.git`, `.env`, `*.json` | **`*.json` is a broad wildcard.** Excludes ALL `.json` files from Cloud Build upload. Intentional for `cyberize-vertex-api.json` but may exclude other JSON files if any are added at root. `cloud-run-deployment.md` recommends naming specific files rather than wildcard JSON exclusion. |
-| `.gitignore` | Standard Python + project-specific (`cyberize-vertex-api.json`, `adk_sessions.db`) | **`ghl_mcp_agent/.env`** is not explicitly listed. The root `.env` is gitignored, but the nested `ghl_mcp_agent/.env` may or may not be covered depending on gitignore precedence rules. Should be verified. |
-| `requirements.txt` | Fully pinned, 134 packages | **Massively over-specified for 3 agents.** Includes: `yfinance`, `pandas`, `huggingface-hub`, `litellm` (not used in any agent), `beautifulsoup4`, `shapely`, `hf-xet`, `crawl4ai`-adjacent packages. These are artifacts from the `google-adk-n8n-hybrid-v2` bundle that were not pruned during starter kit creation. Estimated Docker build overhead: significant — every Cloud Run deploy installs all 134 packages. |
-| `.python-version` | `3.12.3` | Correct per playbook recommendations. Conflicts with Dockerfile's `python:3.11-slim`. |
+| File                   | Current State                                                                                     | Issues                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| ---------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Dockerfile`           | python:3.11-slim, shell-form CMD, `adk api_server --port=${PORT} --session_service_uri=${DB_URI}` | **Python version mismatch:** Dockerfile uses 3.11, `.python-version` specifies 3.12.3. `cloud-run-deployment.md` playbook recommends `python:3.12-slim`.                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `deploy.sh`            | Source-based deploy (`--source .`). Sets env vars + 3 secrets.                                    | **Unfilled placeholder:** `GCS_BUCKET_NAME="your-agent-instructions-bucket-name"` — this env var is passed but has a placeholder value. **Missing Cloud Run flags** recommended by playbook: no `--no-cpu-throttling`, no `--cpu-boost`, no `--min-instances 1`, no `--memory`, no `--cpu`. Without `--no-cpu-throttling`, ADK streaming will timeout mid-stream. Without `--min-instances 1`, cold starts will cause session management race conditions. **Note:** Uses `--source .` but the repo has a `Dockerfile` — two deployment paths with no documentation explaining which to use when. |
+| `store_secrets.sh`     | Reads `.env`, pushes to Secret Manager. Handles create vs update correctly.                       | Well-implemented. Minor: hardcodes `PROJECT_ID` — should read from env.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `grant_permissions.sh` | Grants `roles/aiplatform.user` and `roles/storage.objectViewer`                                   | **Missing `roles/secretmanager.secretAccessor`**: The `deploy.sh` uses `--set-secrets`. Cloud Run will crash at startup if the service account cannot read secrets. This script as written will produce a service that cannot access Secret Manager at runtime.                                                                                                                                                                                                                                                                                                                                  |
+| `start_server.sh`      | Loads `.env`, starts `adk api_server` with Supabase session URI                                   | Good for multi-instance local testing. Minor: will fail clearly if `.env` missing.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `.gcloudignore`        | Excludes `.venv`, `__pycache__`, `.git`, `.env`, `*.json`                                         | **`*.json` is a broad wildcard.** Excludes ALL `.json` files from Cloud Build upload. Intentional for `cyberize-vertex-api.json` but may exclude other JSON files if any are added at root. `cloud-run-deployment.md` recommends naming specific files rather than wildcard JSON exclusion.                                                                                                                                                                                                                                                                                                      |
+| `.gitignore`           | Standard Python + project-specific (`cyberize-vertex-api.json`, `adk_sessions.db`)                | **`ghl_mcp_agent/.env`** is not explicitly listed. The root `.env` is gitignored, but the nested `ghl_mcp_agent/.env` may or may not be covered depending on gitignore precedence rules. Should be verified.                                                                                                                                                                                                                                                                                                                                                                                     |
+| `requirements.txt`     | Fully pinned, 134 packages                                                                        | **Massively over-specified for 3 agents.** Includes: `yfinance`, `pandas`, `huggingface-hub`, `litellm` (not used in any agent), `beautifulsoup4`, `shapely`, `hf-xet`, `crawl4ai`-adjacent packages. These are artifacts from the `google-adk-n8n-hybrid-v2` bundle that were not pruned during starter kit creation. Estimated Docker build overhead: significant — every Cloud Run deploy installs all 134 packages.                                                                                                                                                                          |
+| `.python-version`      | `3.12.3`                                                                                          | Correct per playbook recommendations. Conflicts with Dockerfile's `python:3.11-slim`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 
 ---
 
@@ -421,6 +426,6 @@ The following packages in `requirements.txt` have no corresponding import in any
 
 ---
 
-*Generated by Claude Code (claude-sonnet-4-6)*
-*Branch: kit-handbook-v1 | Commit: 9d119f1*
-*Audit date: 2026-03-02*
+_Generated by Claude Code (claude-sonnet-4-6)_
+_Branch: kit-handbook-v1 | Commit: 9d119f1_
+_Audit date: 2026-03-02_
