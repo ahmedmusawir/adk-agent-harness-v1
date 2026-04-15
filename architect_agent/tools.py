@@ -116,6 +116,19 @@ def read_session_memory(days: int = 7) -> str:
     return "\n\n---\n\n".join(sections)
 
 
+def get_current_datetime() -> str:
+    """
+    Returns the current UTC date and time as an ISO 8601 string.
+
+    Use this when you need to know the current date/time for calculations,
+    comparisons, or when constructing dated references in your responses.
+
+    Returns:
+        UTC timestamp string in ISO 8601 format (e.g. "2026-04-02T14:30:00Z").
+    """
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def invoke_skill(skill_name: str) -> str:
     """
     Loads a skill instruction file from the shared skills library in GCS.
@@ -135,8 +148,11 @@ def invoke_skill(skill_name: str) -> str:
     except ValueError as e:
         return f"Error: {e}"
 
-    # Skill files live in the shared globals folder, accessible by all agents
-    file_path = f"{base_folder}/globals/skills/{skill_name}.md"
+    # SKILL_INDEX stays flat; all other skills live in a subfolder named after them
+    if skill_name == "SKILL_INDEX":
+        file_path = f"{base_folder}/globals/skills/SKILL_INDEX.md"
+    else:
+        file_path = f"{base_folder}/globals/skills/{skill_name}/SKILL.md"
 
     try:
         storage_client = gcs.Client()
@@ -149,7 +165,42 @@ def invoke_skill(skill_name: str) -> str:
         return f"Skill '{skill_name}' not found in globals/skills."
 
 
+def read_context_doc(doc_name: str) -> str:
+    """
+    Loads a context document from the agent's context library in GCS.
+
+    Context documents include manuals, playbooks, transcripts, and reference
+    materials. Use CONTEXT_INDEX to see what documents are available.
+
+    Args:
+        doc_name: Name of the document without the .md extension.
+                  Use SCREAMING_SNAKE_CASE (e.g. "APP_ARCHITECTURE_MANUAL").
+
+    Returns:
+        Full content of the document, or an error message if not found.
+    """
+    try:
+        bucket_name, base_folder = _get_gcs_config()
+    except ValueError as e:
+        return f"Error: {e}"
+
+    # All context docs (including CONTEXT_INDEX) live in the agent's context/ folder
+    file_path = f"{base_folder}/{_AGENT_NAME}/context/{doc_name}.md"
+
+    try:
+        storage_client = gcs.Client()
+        bucket = storage_client.bucket(bucket_name)
+        blob = bucket.blob(file_path)
+        content = blob.download_as_text(encoding="utf-8")
+        print(f"Loaded context doc '{doc_name}' ({len(content)} chars) from GCS.")
+        return content
+    except Exception:
+        return f"Context document '{doc_name}' not found in architect_agent/context/"
+
+
 # ADK FunctionTool instances
 write_session_memory_tool = FunctionTool(func=write_session_memory)
 read_session_memory_tool = FunctionTool(func=read_session_memory)
 invoke_skill_tool = FunctionTool(func=invoke_skill)
+get_current_datetime_tool = FunctionTool(func=get_current_datetime)
+read_context_doc_tool = FunctionTool(func=read_context_doc)

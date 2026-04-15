@@ -4,7 +4,7 @@ import pytest
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
-from callbacks.receipt_callback import get_start_time_callback, get_receipt_callback
+from callbacks.receipt_callback import get_start_time_callback, get_receipt_callback, get_timestamp_inject_callback
 
 
 # ---------------------------------------------------------------------------
@@ -102,6 +102,55 @@ def test_receipt_callback_handles_no_user_content(sample_receipt):
         result = callback(ctx, resp)
 
     assert result is None
+
+
+@pytest.mark.unit
+def test_timestamp_callback_injects_timestamp():
+    """Callback sets a fresh [SYSTEM_TIMESTAMP: ...] in llm_request.config.system_instruction."""
+    import types as builtin_types
+    callback = get_timestamp_inject_callback()
+    ctx = _make_ctx()
+
+    # Build a minimal request with a config that has system_instruction
+    mock_config = SimpleNamespace(system_instruction="Existing system prompt.")
+    mock_request = SimpleNamespace(config=mock_config)
+
+    result = callback(ctx, mock_request)
+
+    # Must return None (let the request proceed)
+    assert result is None
+
+    # system_instruction must start with the timestamp line
+    assert mock_request.config.system_instruction.startswith("[SYSTEM_TIMESTAMP:")
+    assert "Z]" in mock_request.config.system_instruction
+    # Original content must still be present
+    assert "Existing system prompt." in mock_request.config.system_instruction
+
+
+@pytest.mark.unit
+def test_timestamp_callback_replaces_not_accumulates():
+    """Calling the callback twice produces one timestamp, not two stacked ones."""
+    import time as time_module
+    callback = get_timestamp_inject_callback()
+    ctx = _make_ctx()
+
+    mock_config = SimpleNamespace(system_instruction="")
+    mock_request = SimpleNamespace(config=mock_config)
+
+    callback(ctx, mock_request)
+    ts_after_turn_1 = mock_request.config.system_instruction
+
+    # Small sleep so the second timestamp is different
+    time_module.sleep(1)
+
+    callback(ctx, mock_request)
+    ts_after_turn_2 = mock_request.config.system_instruction
+
+    # Only one SYSTEM_TIMESTAMP line should be present after each call
+    assert ts_after_turn_2.count("[SYSTEM_TIMESTAMP:") == 1
+
+    # The two timestamps must be different (turn 2 is fresher)
+    assert ts_after_turn_1 != ts_after_turn_2
 
 
 @pytest.mark.unit

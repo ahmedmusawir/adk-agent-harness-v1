@@ -3,10 +3,29 @@ import os
 from google import genai
 
 # --- Pricing Table (USD per 1M tokens) ---
+# Confirmed rates from Google AI pricing page.
+# Entries marked # ESTIMATE use the closest tier equivalent — update when official pricing published.
 _PRICING = {
+    # --- Gemini 2.0 ---
+    "gemini-2.0-flash": {
+        "input_per_1m": 0.10,
+        "output_per_1m": 0.40,
+        "context_window": 1_048_576,
+    },
+    "gemini-2.0-flash-lite": {
+        "input_per_1m": 0.075,
+        "output_per_1m": 0.30,
+        "context_window": 1_048_576,
+    },
+    # --- Gemini 2.5 ---
     "gemini-2.5-flash": {
         "input_per_1m": 0.15,
         "output_per_1m": 0.60,
+        "context_window": 1_048_576,
+    },
+    "gemini-2.5-flash-lite": {  # ESTIMATE — update when official pricing published
+        "input_per_1m": 0.075,
+        "output_per_1m": 0.30,
         "context_window": 1_048_576,
     },
     "gemini-2.5-pro": {
@@ -14,9 +33,25 @@ _PRICING = {
         "output_per_1m": 10.00,
         "context_window": 1_048_576,
     },
-    "gemini-2.0-flash": {
-        "input_per_1m": 0.10,
-        "output_per_1m": 0.40,
+    # --- Gemini 3 previews (estimates — no official pricing yet) ---
+    "gemini-3-flash-preview": {  # ESTIMATE — update when official pricing published
+        "input_per_1m": 0.15,
+        "output_per_1m": 0.60,
+        "context_window": 1_048_576,
+    },
+    "gemini-3-pro-preview": {  # ESTIMATE — update when official pricing published
+        "input_per_1m": 1.25,
+        "output_per_1m": 10.00,
+        "context_window": 1_048_576,
+    },
+    "gemini-3.1-pro-preview": {  # ESTIMATE — update when official pricing published
+        "input_per_1m": 1.25,
+        "output_per_1m": 10.00,
+        "context_window": 1_048_576,
+    },
+    "gemini-3.1-flash-lite-preview": {  # ESTIMATE — update when official pricing published
+        "input_per_1m": 0.075,
+        "output_per_1m": 0.30,
         "context_window": 1_048_576,
     },
 }

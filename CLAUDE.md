@@ -405,6 +405,29 @@ Present your understanding to Tony before proceeding:
 - **Zustand for State:** Not Redux, not Context API sprawl
 - **`html-react-parser` over `dangerouslySetInnerHTML`**
 
+### Manual Test Checklist Format
+
+When presenting manual test steps after completing a build, always use this format:
+
+```
+**Setup**
+<command to run>
+
+**Test N — Feature Name (tool or behavior being tested)**
+<exact prompt to type>
+✅ What the agent should do / what to look for
+
+**Test N+1 — ...**
+...
+```
+
+Rules:
+- Give the exact prompt to copy-paste — no paraphrasing
+- State the expected behavior as a ✅ line after each prompt
+- Group by feature (one test per tool/behavior)
+- Always include an out-of-scope test and a dual-prompt check at the end
+- Number all tests so Tony can reference them by number if something fails
+
 ### Code Readability Rules (NON-NEGOTIABLE)
 
 - **No inline instantiation inside arrays or function calls.** Always assign to a named variable first, then reference the variable. Example:

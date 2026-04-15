@@ -46,6 +46,31 @@ def test_get_model_pricing_unknown_model():
 
 
 @pytest.mark.unit
+def test_estimate_cost_gemini_20_flash_lite():
+    """Confirmed rate: $0.075 input / $0.30 output per 1M tokens."""
+    cost = estimate_cost(1_000_000, model="gemini-2.0-flash-lite", direction="input")
+    assert abs(cost - 0.075) < 0.0001
+
+
+@pytest.mark.unit
+def test_estimate_cost_gemini_3_flash_preview():
+    """Preview model uses flash-tier estimate: $0.15 input per 1M tokens."""
+    cost = estimate_cost(1_000_000, model="gemini-3-flash-preview", direction="input")
+    assert abs(cost - 0.15) < 0.0001
+
+
+@pytest.mark.unit
+def test_all_pricing_models_have_required_keys():
+    """Every entry in _PRICING must have the three required keys."""
+    from utils.token_calculator import _PRICING
+    required_keys = {"input_per_1m", "output_per_1m", "context_window"}
+    for model_name, data in _PRICING.items():
+        assert required_keys.issubset(data.keys()), (
+            f"Model '{model_name}' missing keys: {required_keys - data.keys()}"
+        )
+
+
+@pytest.mark.unit
 def test_count_tokens_empty_string_raises():
     with pytest.raises(ValueError):
         count_tokens("")

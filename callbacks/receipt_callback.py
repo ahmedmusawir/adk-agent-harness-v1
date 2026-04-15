@@ -1,6 +1,7 @@
 # callbacks/receipt_callback.py
 import os
 import time
+import datetime
 
 from utils.run_receipt import create_receipt, format_receipt, save_receipt_to_file
 
@@ -16,6 +17,37 @@ def _extract_text(content) -> str:
         for part in (content.parts or [])
         if getattr(part, "text", None)
     )
+
+
+def get_timestamp_inject_callback():
+    """Returns a before_model_callback that injects the current UTC timestamp
+    into the system instruction on every model invocation.
+
+    Uses direct assignment (not append_instructions) to REPLACE any previous
+    timestamp — append accumulates across turns, causing the agent to see a
+    growing list of old timestamps and read the first (stale) one.
+
+    Format injected: [SYSTEM_TIMESTAMP: 2026-04-02T14:30:00Z]
+    """
+
+    def _inject_timestamp(callback_context, llm_request):
+        ts = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        ts_line = f"[SYSTEM_TIMESTAMP: {ts}]"
+
+        # Print for debug visibility — confirm each turn gets a fresh timestamp
+        print(f"[timestamp_callback] {ts_line}")
+
+        # Strip any previous SYSTEM_TIMESTAMP line, then prepend the fresh one.
+        # This replaces rather than accumulates — avoids stale timestamps across turns.
+        existing = llm_request.config.system_instruction or ""
+        clean = "\n".join(
+            line for line in existing.split("\n")
+            if not line.startswith("[SYSTEM_TIMESTAMP:")
+        ).strip()
+        llm_request.config.system_instruction = f"{ts_line}\n\n{clean}" if clean else ts_line
+        return None
+
+    return _inject_timestamp
 
 
 def get_start_time_callback():

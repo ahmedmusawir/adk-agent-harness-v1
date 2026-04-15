@@ -30,8 +30,8 @@ def test_invoke_skill_returns_content(monkeypatch):
         result = invoke_skill("SESSION_UPDATE_SKILL")
 
     assert result == skill_content
-    # Confirm the correct GCS path was constructed
-    mock_bucket.blob.assert_called_once_with("test-folder/globals/skills/SESSION_UPDATE_SKILL.md")
+    # Confirm the correct GCS path was constructed (subfolder structure)
+    mock_bucket.blob.assert_called_once_with("test-folder/globals/skills/SESSION_UPDATE_SKILL/SKILL.md")
 
 
 @pytest.mark.unit
@@ -73,4 +73,5 @@ def test_invoke_skill_index_readable(monkeypatch):
         result = invoke_skill("SKILL_INDEX")
 
     assert "SKILL_INDEX" in result or "SKILL" in result
+    # SKILL_INDEX stays at flat path — no subfolder
     mock_bucket.blob.assert_called_once_with("test-folder/globals/skills/SKILL_INDEX.md")
