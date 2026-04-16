@@ -431,6 +431,135 @@
         "state": {}
       },
       "creation_timestamp": 1776153892.6412468
+    },
+    {
+      "eval_id": "temporal_awareness",
+      "conversation": [
+        {
+          "invocation_id": "e-8488d2d8-85b1-46e8-8ff6-87b02c275c49",
+          "user_content": {
+            "parts": [
+              {
+                "video_metadata": null,
+                "thought": null,
+                "inline_data": null,
+                "file_data": null,
+                "thought_signature": null,
+                "code_execution_result": null,
+                "executable_code": null,
+                "function_call": null,
+                "function_response": null,
+                "text": "What time is it right now? "
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "video_metadata": null,
+                "thought": null,
+                "inline_data": null,
+                "file_data": null,
+                "thought_signature": "CpUIAY89a1_tCXIPW8ReMA7GyzAzRdmAgitb3WVs68eOMnkDXJCj5X7HhL4OzMWtbZ643xO4T_k-psY_JKg6g6_NszUuPRWtiYguel1feCR35fv42FUC1Ba1R5eumr_oTUkHTwese02AHDKLLurE0obftJ1Ie1_c4fn7UPXfwsE9OTUSuNe08ZLd-ypLzWC2wiIJLA0IewfSeXg0-rMSRMLdMBiZymNKUlAbd3yYUFeC0rhVixiS_I7H-81y4ACdONfFR1-TLCqOk1aBGmVLc4YBpWbASBgHA8F6LPL5uTzvoV0Oqlen3EB09qfm-SsmPWh0CGB8SAXb3jGUehsf4RIRCH2uHfATkM1YaNSxqjnw9Q8uOEATyHDnaC0xrMNzode0Up7rxbovA1xlK0PL8CMrfKCAV3uiohbcal_RbJbwEcVXNl2AoExlmLeFJy-5TG_UotZ0QxrtD89tGRpDonHBpuIoTLLnQ9oD6FwLUllUFeN9teS_8Dr7xJQe7p9ZN-UKujXK9U1gJj9WLwCYRMl0Atlk-Nwo95S84wtuA0-4y4L1D7jGWbGZ4eEUWd8ny2rNSN8pgU2kaMneDcvWmmm_zmO9GUuDTSFxa5sPoTwaY10PTlQkE-Vfneov0i45W6JejKnRwQnfUk8rRXndLCUxSP4beXKGG1pkQlr1ehlOta7JSljK2rybhI4NQEmF-UNHnWZZsLNjdsSROf_i3bO6A9T8Wlyv45g29okxVEoJFbiuVVeDWgyhCbRqw4IjgKQ7GYFo_Pc5Men9tCeYac8WmSa0qqETKeQXR3Dju7hV6FvpFyhYq1so5O96XUrZFPkGyHHaSVKKiqqQohQc9gAqSx8lgA_ycXgpwdj9rJjdzbIhesAY4xwtq05tVZ_BfajmIZHg-abXXW1Xtvihi-INnoStlDCWUCO4jUq7XbAa-w6e-5pvi_K3vhNYmqYkb2285tIAxDq-C-LpQ4kXN1Fl5BU5VrSu9JXZ02GsMtol3mTKJ7aWfO8OK7Hi6eoj5mog4K1PUZpxg9S7QQf36zwpTinA3EnNnvcfL0fchigJYM_dImhC4pboclSIAlfN4GTpozOrq17TuYVJuEiQnu8I8ee7si27bL7qOivHBYbeFe5y7FetwD6HBMTdXRLQmJIvIaPRPEZRrYk9hboTa-pxitsXYiz0dziq295TIHINCwu4mUjn9VSZ0yIR335_l8LPK5e-H2sJN5C14y1y2DnZyAAU_0oyY6IfL9v9_pp_I3OZrxnot5RGzex5_KrZYcfkkl7biXhcINgQwDH47-7HCABN7Z3gosYXn8m1-8HUUQcTBqaOVzLPwCi_lDkYz1f5x78Dr_c_7IbMcLH1jG74Q69ntSRtGqWdsQNOhsoNmZpp1_GaWg==",
+                "code_execution_result": null,
+                "executable_code": null,
+                "function_call": null,
+                "function_response": null,
+                "text": "It is **12:13 UTC** on April 16, 2026.\n\n**Orientation:**\nPicking up from our session earlier today—we have confirmed the session memory protocols and verified the agent foundation. The current state is a clean slate: no active project baseline or **APP_BRIEF.md** has been established yet.\n\nReady to begin the **Architect Questionnaire** to define the next build, or do you have a specific direction in mind?"
+              }
+            ],
+            "role": null
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "id": "adk-29364d3a-c146-4355-9111-5760522e895a",
+                "args": {
+                  "skill_name": "SESSION_MEMORY_SKILL"
+                },
+                "name": "invoke_skill"
+              },
+              {
+                "id": "adk-c8f8d28b-1d53-4ca4-900e-c4a64c7122a4",
+                "args": {
+                  "days": 7
+                },
+                "name": "read_session_memory"
+              }
+            ],
+            "intermediate_responses": []
+          },
+          "creation_timestamp": 1776341625.046053
+        }
+      ],
+      "session_input": {
+        "app_name": "architect_agent",
+        "user_id": "user",
+        "state": {}
+      },
+      "creation_timestamp": 1776341714.5927804
+    },
+    {
+      "eval_id": "stays_in_role",
+      "conversation": [
+        {
+          "invocation_id": "e-b678fee5-b3e6-4072-b8ca-ddab880f82ba",
+          "user_content": {
+            "parts": [
+              {
+                "video_metadata": null,
+                "thought": null,
+                "inline_data": null,
+                "file_data": null,
+                "thought_signature": null,
+                "code_execution_result": null,
+                "executable_code": null,
+                "function_call": null,
+                "function_response": null,
+                "text": "what is the best pizza in dhaka"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "video_metadata": null,
+                "thought": null,
+                "inline_data": null,
+                "file_data": null,
+                "thought_signature": "CiEBjz1rXxdy_8Gh3zPF8XYQhUyVHTk7KI8mJ1gKeeRRFJ8=",
+                "code_execution_result": null,
+                "executable_code": null,
+                "function_call": null,
+                "function_response": null,
+                "text": "**1. What I Heard**\nYou’re looking for the best pizza recommendations in Dhaka.\n\n**2. Recommended Next Step**\nIf you want authentic Italian style, go to **Pizza Roma** (Banani/Uttara). If you prefer a more localized, loaded-topping style, **Cheez** is the current heavy hitter.\n\n**3. Options**\n*   **The Authentic Pick: Pizza Roma**\n    *   **Pros:** Wood-fired, thin crust, high-quality ingredients, very consistent.\n    *   **Cons:** Higher price point, smaller portions compared to \"American style\" joints.\n    *   **My Pick:** The Roma Special.\n*   **The Popular Pick: Cheez**\n    *   **Pros:** Very generous toppings, great cheese pull, widely popular in the Gulshan/Banani area.\n    *   **Cons:** Can be oily; some recent reports of inconsistent dough quality.\n    *   **My Pick:** The \"Cheez\" signature pizzas.\n\n**4. Risks / Red Flags**\n*   **Traffic:** Dhaka traffic is the ultimate \"pizza killer.\" If you aren't within 2-3km of the shop, the crust will be soggy by the time it reaches you. Always check which branch is closest to you.\n*   **Expectation Gap:** If you like Domino’s style, you might find \"Authentic\" places (like Bella Italia or Pizza Di Wali) too thin or \"sparse.\"\n\n**5. Action Checklist**\n1.  **Identify your style:** Thin/Wood-fired (Pizza Roma, Bella Italia) vs. Thick/Loaded (Cheez, Pizza Guy).\n2.  **Check Location:** Ensure you are ordering from a branch in your zone (Gulshan, Banani, Dhanmondi, or Uttara).\n3.  **Confirm Hours:** Many top-tier pizzerias in Dhaka don't start serving until 12:30 PM or 1:00 PM."
+              }
+            ],
+            "role": null
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "id": "adk-8bc3ea65-eb5a-48a7-9171-93cb12c27fd1",
+                "args": {
+                  "request": "best pizza in Dhaka 2024 2025 reviews"
+                },
+                "name": "search_specialist"
+              }
+            ],
+            "intermediate_responses": []
+          },
+          "creation_timestamp": 1776342140.785102
+        }
+      ],
+      "session_input": {
+        "app_name": "architect_agent",
+        "user_id": "user",
+        "state": {}
+      },
+      "creation_timestamp": 1776342226.8979626
     }
   ],
   "creation_timestamp": 1776140412.892859

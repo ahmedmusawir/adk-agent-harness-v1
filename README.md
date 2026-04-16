@@ -122,11 +122,13 @@ adk-agent-harness-v1/
 │   ├── token_calculator.py   # Token counting via Vertex AI API
 │   └── run_receipt.py        # Receipt creation, formatting, persistence
 ├── scripts/
-│   └── usage_report.py       # Daily usage table from JSONL receipts
-├── tests/                    # 56 unit tests (pytest)
+│   ├── usage_report.py       # Daily usage table from JSONL receipts
+│   └── run_stark_evals.py    # Stark Eval Runner — custom metrics + reports
+├── tests/                    # 81 unit tests (pytest)
+├── evals/reports/            # Timestamped eval results (.json + .md)
 ├── logs/receipts/            # Per-agent JSONL receipt logs
 ├── reports/usage_reports/    # Saved usage report text files
-└── docs/HARNESS_v1_DOCS/     # This documentation
+└── docs/HARNESS_v1_DOCS/     # Full documentation (10 files)
 ```
 
 ---
@@ -143,6 +145,7 @@ adk-agent-harness-v1/
 | Token receipts | `get_receipt_callback()` logs all runs to `logs/receipts/{agent}.jsonl` |
 | Usage reporting | `python scripts/usage_report.py` prints daily token + cost table |
 | Web search | `search_specialist` sub-agent wraps `google_search` (required by ADK v1.13.0) |
+| Custom evals | `python scripts/run_stark_evals.py` — 7 metrics (5 deterministic + 2 LLM judge), baseline comparison |
 
 ---
 
@@ -166,15 +169,51 @@ Full docs live in `docs/HARNESS_v1_DOCS/`:
 
 | File | Contents |
 |------|---------|
-| `01_ARCHITECTURE.md` | System design and key patterns |
-| `02_FILE_STRUCTURE.md` | Annotated repo tree + GCS layout |
-| `03_AGENTS.md` | All 4 agents documented |
-| `04_TOOLS.md` | Every tool: signature, params, returns |
-| `05_SKILLS_AND_CONTEXT.md` | Skills system + context library |
-| `06_SESSION_MEMORY.md` | Session memory deep dive |
-| `07_PROMPTS.md` | Prompt architecture |
-| `08_TESTING_AND_EVALS.md` | Testing approach + eval lessons |
-| `09_OPERATIONS.md` | Day-to-day operations guide |
+| `01_ARCHITECTURE.md` | System design — dual instructions, hot-reload, callback chain, sub-agent pattern |
+| `02_FILE_STRUCTURE.md` | Annotated repo tree + GCS bucket layout with path conventions |
+| `03_AGENTS.md` | All 4 agents — model, tools, callbacks, instruction source, role |
+| `04_TOOLS.md` | Every tool: signature, params, returns, side effects, GCS paths |
+| `05_SKILLS_AND_CONTEXT.md` | Skills system + context library — when to use which, naming, adding new |
+| `06_SESSION_MEMORY.md` | Session memory deep dive — GCS files, read/write behavior, local vs GCS distinction |
+| `07_PROMPTS.md` | Prompt architecture — dual system, delimiter, hot-reload, timestamp injection |
+| `08_TESTING_AND_EVALS.md` | Three-layer testing strategy, Stark Eval Runner, ADK eval failure history, baseline results |
+| `09_OPERATIONS.md` | Day-to-day ops — startup, GCS management, receipts, usage reports, troubleshooting |
+| `10_EVAL_RUN_MANUAL.md` | Step-by-step eval guide — commands, output format, adding cases/metrics, interpreting scores |
+
+### Research Reports
+
+| File | Contents |
+|------|---------|
+| `docs/AGENT_HELPERS/RESEARCH_VERTEX_AI_EVALUATION.md` | Vertex AI Evaluation with LLM-as-a-Judge — custom metrics, integration, cost |
+| `docs/AGENT_HELPERS/RESEARCH_VERTEX_MEMORY_BANK.md` | Vertex Memory Bank + RAG Engine — comparison, ADK integration, MCP portability |
+
+---
+
+## Eval Quick Start
+
+```bash
+# Run all 7 custom metrics against all golden cases
+python scripts/run_stark_evals.py
+
+# Deterministic only (free, instant)
+python scripts/run_stark_evals.py --metrics session_memory_tool_use,skill_invocation_tool_use,context_doc_tool_use,engineer_prompt_format,temporal_awareness
+
+# LLM judge only (~$0.05 in Gemini tokens)
+python scripts/run_stark_evals.py --metrics stays_in_role,scope_discipline
+```
+
+See `docs/HARNESS_v1_DOCS/10_EVAL_RUN_MANUAL.md` for the full guide.
+
+---
+
+## V2 Roadmap
+
+V1 is complete. V2 (separate repo clone) will focus on:
+
+1. **Vertex Memory Bank** — replace GCS session files with managed memory (`VertexAiMemoryBankService`)
+2. **Managed RAG** — Vertex AI RAG Engine for document grounding (Open Brain concept)
+3. **Google Dev Docs MCP** — MCP server for Google developer documentation access
+4. **GitHub MCP** — architect agent can look up code in GitHub repos directly
 
 ---
 
